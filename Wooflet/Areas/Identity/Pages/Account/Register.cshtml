@@ -1,0 +1,57 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Join Wooflet";
+}
+
+<section class="auth-page">
+    <div class="auth-intro">
+        <p class="auth-eyebrow">Good dogs. Good people.</p>
+        <h1>Find your pack.</h1>
+        <p>Make more room for happy walks, trusted care, and very good tail wags.</p>
+        <div class="auth-sticker" aria-hidden="true">WOOF!<span>✦</span></div>
+    </div>
+
+    <div class="auth-card">
+        <p class="auth-kicker">Your next great walk starts here</p>
+        <h2>Create your account</h2>
+        <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+            <div asp-validation-summary="ModelOnly" class="auth-validation" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">Email</label>
+                <input asp-for="Input.Email" class="form-control auth-input" autocomplete="email" placeholder="you@example.com" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.PhoneNumber" class="form-label"></label>
+                <input asp-for="Input.PhoneNumber" class="form-control auth-input" autocomplete="tel" placeholder="(555) 123-4567" />
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">Password</label>
+                <input asp-for="Input.Password" class="form-control auth-input" autocomplete="new-password" placeholder="At least 6 characters" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <fieldset class="mb-4">
+                <legend class="form-label">I’m here as a…</legend>
+                <div class="role-options">
+                    <label class="role-option">
+                        <input asp-for="Input.Role" type="radio" value="@UserRoles.Owner" />
+                        <span><strong>Dog owner</strong><small>Find trusted care for my dog</small></span>
+                    </label>
+                    <label class="role-option">
+                        <input asp-for="Input.Role" type="radio" value="@UserRoles.Walker" />
+                        <span><strong>Dog walker</strong><small>Meet dogs who need a walk</small></span>
+                    </label>
+                </div>
+                <span asp-validation-for="Input.Role" class="text-danger"></span>
+            </fieldset>
+            <button type="submit" class="btn auth-submit w-100">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">Already part of the pack? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a></p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
