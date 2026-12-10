@@ -20,6 +20,10 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddHostedService<IdentityRoleSeeder>();
+if (builder.Environment.IsDevelopment())
+{
+    builder.Services.AddHostedService<WalkerDemoSeeder>();
+}
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
