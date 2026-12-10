@@ -1,0 +1,42 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<section class="auth-page auth-page-login">
+    <div class="auth-intro">
+        <p class="auth-eyebrow">Back for another round?</p>
+        <h1>Your pack<br />missed you.</h1>
+        <p>Pick up where the happy tails left off.</p>
+        <div class="auth-sticker auth-sticker-login" aria-hidden="true">GOOD<br />DOGS<br /><span>★</span></div>
+    </div>
+
+    <div class="auth-card auth-card-login">
+        <p class="auth-kicker">Welcome back</p>
+        <h2>Log in to Wooflet</h2>
+        <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
+            <div asp-validation-summary="ModelOnly" class="auth-validation" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">Email</label>
+                <input asp-for="Input.Email" class="form-control auth-input" autocomplete="username" placeholder="you@example.com" />
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">Password</label>
+                <input asp-for="Input.Password" class="form-control auth-input" autocomplete="current-password" placeholder="Your password" />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-check auth-remember mb-4">
+                <input asp-for="Input.RememberMe" class="form-check-input" />
+                <label asp-for="Input.RememberMe" class="form-check-label"></label>
+            </div>
+            <button type="submit" class="btn auth-submit w-100">Log in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch">New to Wooflet? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Join the pack</a></p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
