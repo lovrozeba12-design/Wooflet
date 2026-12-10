@@ -16,4 +16,6 @@ public class ApplicationUser : IdentityUser
     public ICollection<Dog> Dogs { get; } = new List<Dog>();
 
     public ICollection<Booking> OwnerBookings { get; } = new List<Booking>();
+
+    public ICollection<ChatMessage> SentChatMessages { get; } = new List<ChatMessage>();
 }

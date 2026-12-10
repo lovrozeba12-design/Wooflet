@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Wooflet.Data;
+using Wooflet.Hubs;
 using Wooflet.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,6 +26,10 @@ if (builder.Environment.IsDevelopment())
     builder.Services.AddHostedService<WalkerDemoSeeder>();
 }
 builder.Services.AddControllersWithViews();
+builder.Services.AddSignalR(options =>
+{
+    options.MaximumReceiveMessageSize = 16 * 1024;
+});
 builder.Services.AddRazorPages();
 
 var app = builder.Build();
@@ -53,6 +58,8 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+app.MapHub<ChatHub>("/chatHub");
 
 app.MapRazorPages()
    .WithStaticAssets();

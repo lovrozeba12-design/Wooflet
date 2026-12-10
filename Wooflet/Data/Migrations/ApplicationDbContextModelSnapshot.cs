@@ -273,6 +273,43 @@ namespace Wooflet.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Wooflet.Models.ChatMessage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<int>("BookingId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("ReadAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SenderId");
+
+                    b.HasIndex("BookingId", "CreatedAtUtc");
+
+                    b.HasIndex("BookingId", "SenderId", "ReadAtUtc");
+
+                    b.ToTable("ChatMessages");
+                });
+
             modelBuilder.Entity("Wooflet.Models.Dog", b =>
                 {
                     b.Property<int>("Id")
@@ -410,6 +447,25 @@ namespace Wooflet.Data.Migrations
                     b.Navigation("WalkerProfile");
                 });
 
+            modelBuilder.Entity("Wooflet.Models.ChatMessage", b =>
+                {
+                    b.HasOne("Wooflet.Models.Booking", "Booking")
+                        .WithMany("ChatMessages")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Wooflet.Models.ApplicationUser", "Sender")
+                        .WithMany("SentChatMessages")
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("Sender");
+                });
+
             modelBuilder.Entity("Wooflet.Models.Dog", b =>
                 {
                     b.HasOne("Wooflet.Models.ApplicationUser", "Owner")
@@ -438,7 +494,14 @@ namespace Wooflet.Data.Migrations
 
                     b.Navigation("OwnerBookings");
 
+                    b.Navigation("SentChatMessages");
+
                     b.Navigation("WalkerProfile");
+                });
+
+            modelBuilder.Entity("Wooflet.Models.Booking", b =>
+                {
+                    b.Navigation("ChatMessages");
                 });
 
             modelBuilder.Entity("Wooflet.Models.Dog", b =>

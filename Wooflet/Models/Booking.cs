@@ -24,4 +24,6 @@ public class Booking
     public BookingService Service { get; set; }
 
     public BookingStatus Status { get; set; } = BookingStatus.Pending;
+
+    public ICollection<ChatMessage> ChatMessages { get; } = new List<ChatMessage>();
 }

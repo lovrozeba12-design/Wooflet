@@ -1,0 +1,62 @@
+@model IReadOnlyList<Wooflet.ViewModels.ChatInboxItemViewModel>
+
+@{
+    ViewData["Title"] = "Messages";
+}
+
+<section class="chat-page" aria-labelledby="inbox-title">
+    <header class="chat-page-header">
+        <div>
+            <p class="chat-eyebrow">Wooflet conversations</p>
+            <h1 id="inbox-title">Messages</h1>
+            <p class="chat-intro">Private chats between you and the other person on each booking.</p>
+        </div>
+    </header>
+
+    @if (Model.Count == 0)
+    {
+        <div class="chat-empty-state">
+            <h2>No conversations yet</h2>
+            <p>When you share a booking with an owner or walker, your conversation will appear here.</p>
+        </div>
+    }
+    else
+    {
+        <div class="chat-inbox" id="chat-inbox">
+            @foreach (var conversation in Model)
+            {
+                var preview = conversation.LatestMessagePreview ?? "Start a conversation";
+                <a class="chat-inbox-item"
+                   asp-controller="Chat"
+                   asp-action="Conversation"
+                   asp-route-id="@conversation.BookingId"
+                   data-booking-id="@conversation.BookingId">
+                    <span class="chat-avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(conversation.ParticipantName) ? "?" : conversation.ParticipantName.Trim()[0].ToString())</span>
+                    <span class="chat-inbox-content">
+                        <span class="chat-inbox-heading">
+                            <span class="chat-participant">@conversation.ParticipantName</span>
+                            <time class="chat-inbox-time"
+                                  data-latest-at
+                                  datetime="@(conversation.LatestMessageAtUtc?.ToString("O") ?? string.Empty)">
+                                @(conversation.LatestMessageAtUtc?.ToLocalTime().ToString("g") ?? string.Empty)
+                            </time>
+                        </span>
+                        <span class="chat-inbox-preview" data-latest-preview>@preview</span>
+                    </span>
+                    <span class="chat-unread-count"
+                          data-unread-count
+                          aria-label="@($"{conversation.UnreadCount} unread messages")"
+                          hidden="@(conversation.UnreadCount == 0)">
+                        @conversation.UnreadCount
+                    </span>
+                </a>
+            }
+        </div>
+        <p class="visually-hidden" id="inbox-status" aria-live="polite"></p>
+    }
+</section>
+
+@section Scripts {
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js" asp-append-version="true"></script>
+    <script src="~/js/chat-inbox.js" asp-append-version="true"></script>
+}

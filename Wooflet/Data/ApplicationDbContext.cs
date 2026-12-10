@@ -12,6 +12,8 @@ namespace Wooflet.Data
 
         public DbSet<Booking> Bookings => Set<Booking>();
 
+        public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
@@ -68,6 +70,25 @@ namespace Wooflet.Data
                         "CK_Bookings_Status",
                         "[Status] IN (0, 1, 2)");
                 });
+            });
+
+            builder.Entity<ChatMessage>(entity =>
+            {
+                entity.Property(message => message.Body).IsRequired().HasMaxLength(2000);
+                entity.Property(message => message.CreatedAtUtc).IsRequired();
+
+                entity.HasOne(message => message.Booking)
+                    .WithMany(booking => booking.ChatMessages)
+                    .HasForeignKey(message => message.BookingId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasOne(message => message.Sender)
+                    .WithMany(user => user.SentChatMessages)
+                    .HasForeignKey(message => message.SenderId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasIndex(message => new { message.BookingId, message.CreatedAtUtc });
+                entity.HasIndex(message => new { message.BookingId, message.SenderId, message.ReadAtUtc });
             });
         }
     }
