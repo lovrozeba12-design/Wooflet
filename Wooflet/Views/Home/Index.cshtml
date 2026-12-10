@@ -1,8 +1,199 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Dog walking & pet sitting";
+    ViewData["LandingPage"] = true;
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<dialog class="intro-screen" id="welcome-screen" aria-labelledby="welcome-title">
+    <div class="intro-card">
+        <p class="eyebrow">A little Wooflet welcome</p>
+        <h2 id="welcome-title">Ready, set, <span>woof!</span></h2>
+        <p>Give our four-legged friend a hand with this very important job.</p>
+        <div class="intro-dog-wrap" aria-hidden="true">
+            <svg class="intro-dog" viewBox="0 0 220 140" role="img" focusable="false">
+                <path class="dog-tail" d="M56 77c-18-22-27-13-20-4 5 7 11 8 13 14" />
+                <ellipse class="dog-body" cx="105" cy="83" rx="53" ry="34" />
+                <path class="dog-leg" d="M73 105v20m22-12v12m42-20v20m17-29 5 29" />
+                <path class="dog-ear" d="m148 47 17-17 5 29" />
+                <circle class="dog-head" cx="142" cy="56" r="29" />
+                <ellipse class="dog-muzzle" cx="157" cy="66" rx="16" ry="12" />
+                <circle class="dog-eye" cx="151" cy="51" r="2.8" />
+                <ellipse class="dog-nose" cx="169" cy="62" rx="4" ry="3" />
+                <path class="dog-smile" d="M161 72c3 4 7 4 10 1" />
+                <path class="dog-tongue" d="M165 76c0 8 9 10 11 3l-1-5" />
+                <circle class="dog-spot" cx="91" cy="70" r="9" />
+                <path class="ball" d="M24 33a13 13 0 1 0 26 0 13 13 0 0 0-26 0Z" />
+                <path class="ball-mark" d="M27 27c6 0 12 4 15 10m-9-16c2 6 1 13-4 19" />
+            </svg>
+        </div>
+        <div class="intro-actions">
+            <button class="button button-dark" id="throw-ball" type="button">Throw the ball <span aria-hidden="true">↗</span></button>
+            <button class="intro-skip" id="skip-intro" type="button">Skip and meet Wooflet</button>
+        </div>
+        <p class="intro-hint" id="intro-hint" aria-live="polite">A quick hello, just this once.</p>
+    </div>
+</dialog>
+
+<header class="site-header">
+    <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Wooflet home">
+        <span class="brand-mark" aria-hidden="true">w.</span>
+        <span>wooflet</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+        <span></span><span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#stories">Happy tails</a>
+        <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="button button-lime header-cta" href="#services">Book a walk <span aria-hidden="true">↗</span></a>
+</header>
+
+<main id="main-content">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Good days start on four paws</p>
+            <h1 id="hero-title">Their best<br />walk <span>of the day</span></h1>
+            <p class="hero-description">Big sniffs. New friends. That just-got-home wiggle. Find a caring local walker who makes every day a little more tail-waggy.</p>
+            <div class="hero-actions">
+                <a class="button button-dark" href="#services">Book a walk <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-proof">
+                <div class="avatar-stack" aria-hidden="true"><span>🐕</span><span>🐩</span><span>🐶</span></div>
+                <p>More outside time.<br /><strong>More happy hellos.</strong></p>
+            </div>
+        </div>
+        <div class="hero-art">
+            <img class="hero-photo" src="~/images/hero-walk.svg" alt="Illustration of a happy dog enjoying a sunny walk in the park" />
+            <div class="hero-sticker" aria-label="Walks worth wagging about">
+                <span aria-hidden="true">✳</span>
+                <strong>Walks worth<br />wagging about</strong>
+            </div>
+            <div class="hero-caption"><span class="caption-dot"></span> Fresh air, familiar faces</div>
+        </div>
+    </section>
+
+    <section class="trust-strip" aria-label="The Wooflet difference">
+        <p>GOOD CARE, GOOD DOGS, GOOD DAYS</p>
+        <span aria-hidden="true">✳</span>
+        <p>MADE FOR YOUR KIND OF WOOF</p>
+        <span aria-hidden="true">✳</span>
+        <p>NEIGHBORHOOD LOVE, ON FOUR PAWS</p>
+    </section>
+
+    <section class="services section-shell" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">The good stuff</p>
+                <h2 id="services-title">Care that fits<br />their <span>kind of day.</span></h2>
+            </div>
+            <div class="slider-controls">
+                <button class="round-control" type="button" data-service-previous aria-label="Previous service">←</button>
+                <button class="round-control" type="button" data-service-next aria-label="Next service">→</button>
+            </div>
+        </div>
+        <div class="services-track" data-services-track role="region" aria-label="Our pet care services" aria-roledescription="carousel" tabindex="0">
+            <article class="service-card service-walk" role="group" aria-roledescription="slide" aria-label="1 of 4: Dog walking">
+                <div class="service-illustration"><img src="~/images/gallery-park.svg" alt="" loading="lazy" /></div>
+                <div class="service-card-copy"><span class="service-number">01 / OUT & ABOUT</span><h3>Dog walking</h3><p>Sniffari time, tailored to their pace and favorite routes.</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="service-card service-sitting" role="group" aria-roledescription="slide" aria-label="2 of 4: Pet sitting">
+                <div class="service-illustration"><img src="~/images/gallery-cuddle.svg" alt="" loading="lazy" /></div>
+                <div class="service-card-copy"><span class="service-number">02 / STAY AWHILE</span><h3>Pet sitting</h3><p>Good company and cozy routines, right where they feel at home.</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="service-card service-visit" role="group" aria-roledescription="slide" aria-label="3 of 4: Drop-in visits">
+                <div class="service-illustration"><img src="~/images/gallery-paws.svg" alt="" loading="lazy" /></div>
+                <div class="service-card-copy"><span class="service-number">03 / A QUICK HELLO</span><h3>Drop-in visits</h3><p>A little play, fresh water, and a bathroom break between the big adventures.</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+            </article>
+            <article class="service-card service-overnight" role="group" aria-roledescription="slide" aria-label="4 of 4: Overnight care">
+                <div class="service-illustration"><img src="~/images/gallery-sleepover.svg" alt="" loading="lazy" /></div>
+                <div class="service-card-copy"><span class="service-number">04 / NIGHT NIGHT</span><h3>Overnight care</h3><p>Bedtime stories not guaranteed. Goodnight cuddles? Absolutely.</p><span class="service-arrow" aria-hidden="true">↗</span></div>
+            </article>
+        </div>
+        <p class="slider-status" data-service-status aria-live="polite">Showing service 1 of 4</p>
+    </section>
+
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+        <div class="how-inner section-shell">
+            <div class="how-intro">
+                <p class="eyebrow">A few easy steps</p>
+                <h2 id="how-title">From hello<br />to <span>happy tail.</span></h2>
+                <p>Less planning. More paw prints. Here's how your next favorite routine begins.</p>
+                <a class="text-link" href="#services">Find their kind of care <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="steps-list">
+                <article class="step-card is-active" data-step>
+                    <span class="step-number">01</span><div><h3>Tell us about your sidekick</h3><p>A few details help you find care that feels like a just-right fit.</p></div><span class="step-check" aria-hidden="true">✳</span>
+                </article>
+                <article class="step-card" data-step>
+                    <span class="step-number">02</span><div><h3>Meet your neighborhood match</h3><p>Browse local pet people and pick someone you both feel good about.</p></div><span class="step-check" aria-hidden="true">✳</span>
+                </article>
+                <article class="step-card" data-step>
+                    <span class="step-number">03</span><div><h3>Make a plan together</h3><p>Choose the care, timing, and little details that make a great day.</p></div><span class="step-check" aria-hidden="true">✳</span>
+                </article>
+                <article class="step-card" data-step>
+                    <span class="step-number">04</span><div><h3>Get the happy-homecoming</h3><p>They get a new adventure. You get that familiar tail-wagging hello.</p></div><span class="step-check" aria-hidden="true">✳</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="stories section-shell" id="stories" aria-labelledby="stories-title">
+        <div class="stories-heading">
+            <div><p class="eyebrow">The neighborhood says</p><h2 id="stories-title">Small paws.<br /><span>Big feelings.</span></h2></div>
+            <div class="slider-controls">
+                <button class="round-control" type="button" data-story-previous aria-label="Previous sample testimonial">←</button>
+                <button class="round-control" type="button" data-story-next aria-label="Next sample testimonial">→</button>
+            </div>
+        </div>
+        <div class="story-card" aria-live="polite" aria-atomic="true">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <div class="story-content">
+                <p class="sample-label">Sample testimonial</p>
+                <blockquote data-story-quote>“Milo comes home happily tired and promptly falls asleep in the sunbeam. His new favorite part of the day is no contest.”</blockquote>
+                <div class="story-attribution"><div class="story-avatar" data-story-avatar aria-hidden="true">M</div><div><strong data-story-name>Jamie &amp; Milo</strong><span data-story-detail>Walks together · Sample story</span></div></div>
+            </div>
+            <span class="story-count" data-story-count>01 <span>/ 03</span></span>
+        </div>
+        <p class="sample-disclaimer">These are illustrative sample stories, not real customer reviews.</p>
+    </section>
+
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+        <div class="section-shell pricing-inner">
+            <div class="pricing-heading"><p class="eyebrow">A little more joy, on your terms</p><h2 id="pricing-title">Good care.<br /><span>Clear costs.</span></h2><p>Start with the kind of help your week needs. These sample rates are for illustration; actual provider rates may vary.</p></div>
+            <div class="price-grid">
+                <article class="price-card"><span class="price-icon" aria-hidden="true">↗</span><p class="service-number">GET THOSE STEPS IN</p><h3>The daily stroll</h3><p class="price"><strong>$22</strong><span>/ walk</span></p><p class="price-note">A lovely little lap around the neighborhood.</p><a class="button button-outline" href="#services">Explore walks <span aria-hidden="true">↗</span></a></article>
+                <article class="price-card price-featured"><span class="featured-tag">A LITTLE CHECK-IN</span><span class="price-icon" aria-hidden="true">✳</span><p class="service-number">BREAK UP THE DAY</p><h3>The happy visit</h3><p class="price"><strong>$18</strong><span>/ visit</span></p><p class="price-note">A friendly hello, a play break, and all the essentials.</p><a class="button button-dark" href="#services">Explore visits <span aria-hidden="true">↗</span></a></article>
+                <article class="price-card"><span class="price-icon" aria-hidden="true">☾</span><p class="service-number">HOME IS WHERE THE PAWS ARE</p><h3>The cozy night</h3><p class="price"><strong>$65</strong><span>/ night</span></p><p class="price-note">A familiar routine and a reassuring goodnight.</p><a class="button button-outline" href="#services">Explore overnights <span aria-hidden="true">↗</span></a></article>
+            </div>
+            <p class="pricing-footnote">Sample pricing for this landing page. Confirm final availability and rates with your chosen care provider.</p>
+        </div>
+    </section>
+
+    <section class="gallery section-shell" aria-labelledby="gallery-title">
+        <div class="gallery-heading"><div><p class="eyebrow">Proof of pawsitivity</p><h2 id="gallery-title">A peek at the <span>good life.</span></h2></div><p>Neighborhoods look better with a little wag in them.</p></div>
+        <div class="gallery-grid">
+            <figure class="gallery-tile gallery-tile-large"><img src="~/images/gallery-park.svg" alt="A dog on a sunny afternoon walk" loading="lazy" /><figcaption>Out finding the good smells</figcaption></figure>
+            <figure class="gallery-tile"><img src="~/images/gallery-cuddle.svg" alt="A cozy moment with a pet sitter" loading="lazy" /><figcaption>Best seat in the house</figcaption></figure>
+            <figure class="gallery-tile"><img src="~/images/gallery-paws.svg" alt="A playful dog ready for a neighborhood visit" loading="lazy" /><figcaption>Little visits, big joy</figcaption></figure>
+            <figure class="gallery-tile"><img src="~/images/gallery-sleepover.svg" alt="A dog snoozing comfortably at bedtime" loading="lazy" /><figcaption>Sleepover supervisor</figcaption></figure>
+        </div>
+    </section>
+
+    <section class="final-cta section-shell" aria-labelledby="final-cta-title">
+        <div><p class="eyebrow">Their next favorite hello</p><h2 id="final-cta-title">Let's make today<br />a <span>good dog day.</span></h2></div>
+        <a class="button button-lime" href="#services">Book a walk <span aria-hidden="true">↗</span></a>
+        <span class="cta-spark" aria-hidden="true">✳</span>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-main section-shell">
+        <div class="footer-brand"><a class="brand brand-light" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">w.</span><span>wooflet</span></a><p>More tail wags.<br />More good days.</p></div>
+        <div class="footer-links"><div><span>EXPLORE</span><a href="#services">Our services</a><a href="#how-it-works">How it works</a><a href="#pricing">Sample pricing</a></div><div><span>THE FINE PRINT</span><a asp-controller="Home" asp-action="Privacy">Privacy</a><a href="#stories">Sample testimonials</a></div></div>
+        <a class="back-to-top" href="#main-content">Back to the top ↑</a>
+    </div>
+    <div class="footer-bottom section-shell"><span>© @DateTime.Now.Year Wooflet</span><span>Made for the love of a good dog.</span><span>Every good day starts with a wag. <span aria-hidden="true">♥</span></span></div>
+</footer>
