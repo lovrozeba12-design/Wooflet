@@ -10,4 +10,10 @@ public class ApplicationUser : IdentityUser
 
     [StringLength(100)]
     public string? City { get; set; }
+
+    public WalkerProfile? WalkerProfile { get; set; }
+
+    public ICollection<Dog> Dogs { get; } = new List<Dog>();
+
+    public ICollection<Booking> OwnerBookings { get; } = new List<Booking>();
 }
